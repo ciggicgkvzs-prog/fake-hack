@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Error</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body { background: black; color: #0f0; font-family: monospace; text-align: center; padding-top: 50px; overflow: hidden; }
+    .warn { color: red; font-size: 30px; font-weight: bold; }
+    #log { text-align: left; padding: 20px; font-size: 12px; }
+</style>
+</head>
+<body onclick="openFullscreen();">
+    <div class="warn">CRITICAL ERROR!</div>
+    <p>YOUR MOBILE IS BEING HACKED...</p>
+    <div id="log"></div>
+    <script>
+        let log = document.getElementById('log');
+        let lines = ["Loading Trojan...", "Accessing Gallery...", "Stealing Contacts...", "Bypassing Security...", "Sending Data to Server...", "HACK COMPLETE 100%"];
+        let i = 0;
+        function showLog() {
+            if(i < lines.length) {
+                log.innerHTML += "> " + lines[i] + "<br>";
+                i++;
+                setTimeout(showLog, 800);
+            }
+        }
+        showLog();
+        function openFullscreen() {
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) { elem.requestFullscreen(); }
+        }
+    </script>
+</body>
+</html>
